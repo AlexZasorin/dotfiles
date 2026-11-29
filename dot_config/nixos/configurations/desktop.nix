@@ -42,12 +42,15 @@
   '';
 
   # Hytale friend join (dynamic UDP ports)
-  networking.firewall.allowedUDPPortRanges = [
-    {
-      from = 40000;
-      to = 50000;
-    }
-  ];
+  networking.firewall = {
+    allowedUDPPortRanges = [
+      {
+        from = 40000;
+        to = 50000;
+      }
+    ];
+    allowedTCPPorts = [5173 8000];
+  };
 
   # TODO: set the paths you actually want backed up on phobos.
   services.restic.backups.b2.paths = [
