@@ -21,9 +21,11 @@
     playwright-driver.browsers
     pnpm
     prisma-engines_7
+    pyright
     python313
     python313Packages.pip
     rustup
+    typescript-language-server
     uv
     zig
     zulu
