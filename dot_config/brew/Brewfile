@@ -191,7 +191,9 @@ cask "codex"
 cask "devtoys"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Keyboard customiser
 cask "karabiner-elements"
