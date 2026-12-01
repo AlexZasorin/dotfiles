@@ -12,7 +12,9 @@ Terms the user accepts without a definition.
 - dedup
 - merge conflict
 - opsec
+- sub-agent
 - unit test
+- workspace link
 
 ## Blocked
 
