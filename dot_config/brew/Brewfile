@@ -111,6 +111,8 @@ brew "marksman"
 brew "mongosh"
 # Atlas CLI enables you to manage your MongoDB Atlas
 brew "mongodb-atlas-cli"
+# Open source relational database management system
+brew "mysql-client"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Swiss-army knife of markup format conversion
@@ -143,6 +145,8 @@ brew "rust"
 brew "rustup"
 # Terminal based presentation tool
 brew "slides"
+# Command-line tool to customize Spotify client
+brew "spicetify-cli"
 # Tail multiple Kubernetes pods & their containers
 brew "stern"
 # Feature-rich console based todo list manager
