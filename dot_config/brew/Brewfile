@@ -5,7 +5,7 @@ tap "drewzemke/tap", trusted: true
 tap "matsuyoshi30/gitsu"
 tap "nikitabobko/tap", trusted: true
 tap "openfga/tap"
-tap "oven-sh/bun"
+tap "oven-sh/bun", trusted: true
 tap "redpanda-data/tap"
 # Run your GitHub Actions locally
 brew "act"
@@ -81,6 +81,8 @@ brew "hashcat"
 brew "helix"
 # Improved top (interactive process viewer)
 brew "htop"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
 # Istio configuration command-line utility
 brew "istioctl"
 # Lightweight and flexible command-line JSON processor
@@ -181,6 +183,8 @@ brew "zsh-syntax-highlighting"
 brew "anomalyco/tap/opencode-v2", trusted: true
 # Celebrate your git pushes!
 brew "drewzemke/tap/post-push-party"
+# Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
+brew "oven-sh/bun/bun"
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace"
 # Client for the Box cloud storage service
@@ -209,8 +213,6 @@ cask "microsoft-auto-update"
 cask "microsoft-teams"
 # Interactive tool for analyzing MongoDB data
 cask "mongodb-compass"
-# App to write, plan, collaborate, and get organised
-cask "notion"
 # Administration and development platform for PostgreSQL
 cask "pgadmin4"
 # Client for Proton Drive
