@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typemap>
+  <type name="Arial" fullname="Arial" family="Arial" foundry="Unknown" weight="400" style="normal" stretch="normal" format="truetype" glyphs="/System/Library/Fonts/Supplemental/Arial.ttf"/>
+  <type name="Helvetica" fullname="Helvetica" family="Helvetica" foundry="Unknown" weight="400" style="normal" stretch="normal" format="truetype" glyphs="/System/Library/Fonts/Helvetica.ttc"/>
+</typemap>
