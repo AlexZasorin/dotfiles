@@ -41,6 +41,9 @@
       restic_password = {
         owner = "solyx";
       };
+      "hephaestus/credentials" = {
+        owner = "solyx";
+      };
     };
 
     templates."nix-access-tokens".content = ''

@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  config,
+  ...
+}: {
   networking.hostName = "phobos"; # Define your hostname.
 
   nix = {
@@ -28,7 +32,7 @@
       "x-systemd.idle-timeout=60"
       "x-systemd.device-timeout=5s"
       "x-systemd.mount-timeout=5s"
-      "credentials=/etc/nixos/smb-secrets"
+      "credentials=${config.sops.secrets."hephaestus/credentials".path}"
       "uid=1000"
       "gid=100"
     ];

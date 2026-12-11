@@ -30,8 +30,22 @@
   # Touchpad support.
   services.libinput.enable = true;
 
-
   services.flatpak.enable = true;
+
+  fileSystems."/mnt/share" = {
+    device = "//192.168.1.160/smb_alex";
+    fsType = "cifs";
+    options = [
+      "x-systemd.automount"
+      "noauto"
+      "x-systemd.idle-timeout=60"
+      "x-systemd.device-timeout=5s"
+      "x-systemd.mount-timeout=5s"
+      "credentials=${config.sops.secrets."hephaestus/credentials".path}"
+      "uid=1000"
+      "gid=100"
+    ];
+  };
 
   services.tlp = {
     enable = true;
