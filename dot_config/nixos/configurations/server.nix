@@ -19,6 +19,9 @@
   # Headless console.
   environment.variables.TERM = "xterm-256color";
 
+  # Start user units (the Proton Drive mount) at boot, without a login.
+  users.users.solyx.linger = true;
+
   services = {
     cron = {
       enable = true;

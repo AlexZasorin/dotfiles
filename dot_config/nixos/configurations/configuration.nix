@@ -44,11 +44,21 @@
       "hephaestus/credentials" = {
         owner = "solyx";
       };
+      protondrive_otp_secret = {
+        owner = "solyx";
+      };
     };
 
     templates."nix-access-tokens".content = ''
       access-tokens = ${config.sops.placeholder."github_token"}
     '';
+
+    templates."rclone-proton.env" = {
+      owner = "solyx";
+      content = ''
+        RCLONE_PROTONDRIVE_OTP_SECRET_KEY=${config.sops.placeholder.protondrive_otp_secret}
+      '';
+    };
   };
 
   nix = {
@@ -167,6 +177,52 @@
       enableAskPassword = true;
       startAgent = true;
       extraConfig = "AddressFamily inet";
+    };
+  };
+
+  systemd.user.services.rclone-proton = {
+    description = "Mount Proton Drive with rclone";
+    unitConfig.ConditionUser = "solyx";
+    wantedBy = ["default.target"];
+    path = ["/run/wrappers"];
+    serviceConfig = {
+      Type = "notify";
+      EnvironmentFile = config.sops.templates."rclone-proton.env".path;
+      ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/ProtonDrive";
+      ExecStart = builtins.concatStringsSep " " ([
+          "${pkgs.rclone}/bin/rclone mount proton: %h/ProtonDrive"
+        ]
+        ++ [
+          "--vfs-cache-mode writes"
+          "--vfs-cache-max-size 500M"
+          "--vfs-cache-max-age 1h"
+          "--dir-cache-time 5m"
+          "--log-level INFO"
+        ]);
+      ExecStop = "/run/wrappers/bin/fusermount3 -u %h/ProtonDrive";
+      Restart = "on-failure";
+      RestartSec = 10;
+    };
+  };
+
+  # rclone only logs in again at startup, so restart the mount when it stops answering.
+  systemd.user.services.rclone-proton-check = {
+    description = "Restart the Proton Drive mount when it stops answering";
+    unitConfig.ConditionUser = "solyx";
+    serviceConfig.Type = "oneshot";
+    script = ''
+      if ! ${pkgs.coreutils}/bin/timeout 60 ${pkgs.coreutils}/bin/ls "$HOME/ProtonDrive" > /dev/null; then
+        ${pkgs.systemd}/bin/systemctl --user restart rclone-proton.service
+      fi
+    '';
+  };
+
+  systemd.user.timers.rclone-proton-check = {
+    unitConfig.ConditionUser = "solyx";
+    wantedBy = ["timers.target"];
+    timerConfig = {
+      OnStartupSec = "15m";
+      OnUnitActiveSec = "15m";
     };
   };
 
