@@ -1,3 +1,13 @@
+--- @param diagnostic? vim.Diagnostic
+--- @param bufnr integer
+local function on_jump(diagnostic, bufnr)
+  if not diagnostic then
+    return
+  end
+
+  vim.diagnostic.show(diagnostic.namespace, bufnr, { diagnostic }, { virtual_lines = { current_line = true }, virtual_text = false })
+end
+
 local keymap = vim.keymap
 
 -- [[ Basic Keymaps ]]
@@ -44,7 +54,7 @@ vim.diagnostic.config({
   -- },
 
   -- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
-  jump = { float = true },
+  jump = { on_jump = on_jump },
 })
 
 keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [q]uickfix list' })
