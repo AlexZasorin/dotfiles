@@ -14,6 +14,7 @@
     nheko
     pavucontrol
     protonmail-desktop
+    proton-drive-cli
     qbittorrent
     rawtherapee
     shotcut
