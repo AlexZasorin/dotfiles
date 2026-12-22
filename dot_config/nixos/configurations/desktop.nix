@@ -38,6 +38,18 @@
     ];
   };
 
+  fileSystems."/mnt/new-volume" = {
+    device = "/dev/disk/by-uuid/D24463C64463AC43";
+    fsType = "ntfs3";
+    options = [
+      "nofail"
+      "noatime"
+      "exec"
+      "uid=1000"
+      "gid=100"
+    ];
+  };
+
   # Keep nosuid/nodev, allow exec.
   # udisks2 matches this section by the device's udev symlink path, not a bare UUID.
   environment.etc."udisks2/mount_options.conf".text = ''
