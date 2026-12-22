@@ -21,7 +21,7 @@
           ./packages/default.nix
           ./packages/system-packages/nixos.nix
           ./packages/gaming.nix
-          ./graphics/nvidia.nix
+          ./graphics/radeon.nix
           ./configurations/configuration.nix
           ./configurations/grub.nix
           ./configurations/desktop.nix

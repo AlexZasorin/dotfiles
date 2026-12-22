@@ -17,11 +17,11 @@
   ];
 
   # Desktop monitor layout (X11/SDDM greeter)
-  services.xserver.displayManager.setupCommands = ''
-    /run/current-system/sw/bin/xrandr --output HDMI-0 --auto
-    /run/current-system/sw/bin/xrandr --output DP-2 --primary --left-of HDMI-0
-    /run/current-system/sw/bin/xrandr --output HDMI-1 --left-of DP-2
-  '';
+  # services.xserver.displayManager.setupCommands = ''
+  #   /run/current-system/sw/bin/xrandr --output HDMI-0 --auto
+  #   /run/current-system/sw/bin/xrandr --output DP-2 --primary --left-of HDMI-0
+  #   /run/current-system/sw/bin/xrandr --output HDMI-1 --left-of DP-2
+  # '';
 
   fileSystems."/mnt/share" = {
     device = "//192.168.1.160/smb_alex";
@@ -74,9 +74,9 @@
 
   programs.obs-studio = {
     enable = true;
-    package = pkgs.obs-studio.override {
-      cudaSupport = true;
-    };
+    # package = pkgs.obs-studio.override {
+    # cudaSupport = true;
+    # };
   };
 
   # Release this host was first installed on. Do not change (see NixOS manual).
