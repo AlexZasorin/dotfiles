@@ -37,7 +37,7 @@
       "Read(//run/secrets.d/**)"
     ]
   },
-  "model": "claude-fable-5-2",
+  "model": "claude-opus-5-6",
   "hooks": {},
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
