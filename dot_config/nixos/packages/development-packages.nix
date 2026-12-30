@@ -29,6 +29,12 @@
     uv
     zig
     zulu
+
+    # gossip glomers
+    openjdk
+    graphviz
+    gnuplot
+    maelstrom-clj
   ];
 
   environment.variables = {
